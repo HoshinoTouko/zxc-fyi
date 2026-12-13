@@ -2,71 +2,67 @@
 layout: default
 ---
 
-    <nav class="navbar">
-      <div class="container">
-        <div class="navbar-brand">
-          <a href="#top">{{ site.data.resume.name }}</a>
-        </div>
-        <div class="navbar-menu" id="navbar-menu">
-          <a href="#education" class="navbar-item">Education</a>
-          <a href="#experience" class="navbar-item">Experience</a>
-          <a href="#publication" class="navbar-item">Publications</a>
-          <a href="#services" class="navbar-item">Services</a>
-          <a href="#patent" class="navbar-item">Patents</a>
-          <a href="#honors" class="navbar-item">Honors</a>
-          <a href="#attendance" class="navbar-item">Attendances</a>
-        </div>
-        <div class="navbar-burger" id="navbar-burger">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-      </div>
+    <nav class="navbar" aria-label="Résumé sections">
+      <a href="#home" class="navbar-item">Home</a>
+      <a href="#publication" class="navbar-item">Publications</a>
+      <a href="#services" class="navbar-item">Services</a>
+      <a href="#patent" class="navbar-item">Patents</a>
+      <a href="#honors" class="navbar-item">Honors</a>
+      <a href="#attendance" class="navbar-item">Attendances</a>
     </nav>
 
-    <div class="container" id="top">
-      <header>
-        <div class="name-wrapper">
-          <div id="fullname" class="title">
-            {{ site.data.resume.name }}
+    <main id="top">
+      <section id="home">
+        <header>
+          <div class="name-wrapper">
+            <h1 id="fullname" class="title">{{ site.data.resume.name }}</h1>
+            <div id="jobtitle" class="sub-title">
+              {{ site.data.resume.jobtitle }}
+            </div>
           </div>
-          <div id="jobtitle" class="sub-title">
-            {{ site.data.resume.jobtitle }}
+          <div id="contact" class="contact">
+            {% for item in site.data.resume.contact %}
+            <div class="contact-item">
+              {% if item.link %}
+              <a href="{{ item.link }}">
+              {% endif %}
+              <i class="fa {{ item.icon }}" aria-hidden="true"></i> {{ item.text }}
+              {% if item.link %}
+              </a>
+              {% endif %}
+            </div>
+            {% endfor %}
           </div>
-        </div>
-        <div id="contact" class="contact">
-          {% for item in site.data.resume.contact %}
-          <div class="contact-item">
-            {% if item.link %}
-            <a href="{{ item.link }}">
-            {% endif %}
-            <i class="fa {{ item.icon }} aria-hidden="true></i> {{ item.text }}
-            {% if item.link %}
-            </a>
-            {% endif %}
-          </div>
-          {% endfor %}
-        </div>
-      </header>
+        </header>
 
-      <section id="education">
-        <div class="section-title">
-          Education
-        </div>
         <div class="section-content">
+          <div class="bio-section">
+            <h2 id="bio">Bio</h2>
+            <p class="bio">{{ site.data.resume.bio }}</p>
+            <p>{{ site.data.resume.recruitment }}</p>
+          </div>
+
+          <h2 id="experience">Professional Experience</h2>
+          {% include experience.html entries=site.data.resume.experience %}
+
+          <h2 id="education">Education</h2>
           {% for edu in site.data.resume.education %}
           <div class="block">
             <div class="block-title">
               {{ edu.university }}
             </div>
-            <div class="block-subtitle">
-              {{ edu.duration }} | {{ edu.location }}
+            <div class="entry-details">
+              <span>{{ edu.duration }}</span>
+              <span>{{ edu.location }}</span>
             </div>
             <div class="block-content">
               {{ edu.major }}
             </div>
           </div>
           {% endfor %}
+
+          <h2 id="internships">Internships</h2>
+          {% include experience.html entries=site.data.resume.internships %}
         </div>
       </section>
 
@@ -88,86 +84,47 @@ layout: default
         </div>
       </section> -->
 
-      <section id="experience">
-        <div class="section-title">
-          Experience
-        </div>
-        <div class="section-content">
-          {% for exp in site.data.resume.experience %}
-          <div class="block">
-            <div class="block-title">
-              {{ exp.title }}
-            </div>
-            <div class="block-subtitle">
-              {{ exp.duration }} | {{ exp.company }}
-            </div>
-            <div class="block-content">
-              {{ exp.description }}
-            </div>
-          </div>
-          {% endfor %}
-        </div>
-      </section>
-
       <section id="publication">
-        <div class="section-title">
-          Publications
-        </div>
-        <div class="section-content">
+        <h1 class="section-title">Publications</h1>
+        <ol class="publication-list">
           {% for pub in site.data.resume.publications %}
-          <div class="block">
-            <div class="block-tag-container">
-              <span class="block-tag conference-tag">{{ pub.conference }}</span>
-              <div class="block-conference">
-                {{ pub.award }}
-              </div>
-            </div>
-            <div class="block-title">
-              {{ forloop.index }}. {{ pub.title }}
-            </div>
-            <div class="block-subtitle">
-              {{ pub.author }}
-            </div>
-          </div>
+          <li class="block">
+            <div class="block-title">{{ pub.title }}</div>
+            <div class="authors">{{ pub.author }}</div>
+            <div class="block-conference">{{ pub.award }}</div>
+          </li>
           {% endfor %}
-        </div>
+        </ol>
       </section>
 
       <section id="services">
-        <div class="section-title">
-          Services
-        </div>
+        <h1 class="section-title">Services</h1>
         <div class="section-content">
-          {% for service in site.data.resume.services %}
-          <div class="block">
-            <div class="block-title" style="display: inline-block; margin-right: 20px;">
-              {{ service.title }}
-            </div>
-            <span style="display: inline-block; color: #666; font-size: 0.9em;">
-              {{ service.duration }}
-            </span>
-          </div>
+          {% for group in site.data.resume.services %}
+          <h2>{{ group.title }}</h2>
+          <ul>
+            {% for entry in group.entries %}
+            <li>
+              <strong>{{ entry.name }}</strong>{% if entry.role %}, {{ entry.role }}{% endif %}
+              {% if entry.years %}<span class="service-years">({{ entry.years }})</span>{% endif %}
+            </li>
+            {% endfor %}
+          </ul>
           {% endfor %}
         </div>
       </section>
 
       <section id="patent">
-        <div class="section-title">
-          Patents
-        </div>
+        <h1 class="section-title">Patents</h1>
         <div class="section-content">
           {% for patent in site.data.resume.patents %}
           <div class="block">
-            <div class="block-tag-container">
-              {% if patent.status %}
-              <span class="block-tag patent-tag">{{ patent.status }}</span>
-              {% endif %}
-            </div>
             <div class="block-title">
               {{ patent.title }}
             </div>
-            <div class="block-subtitle">
-              {{ patent.type }} | {{ patent.author }}
+            <div class="entry-details">
+              <span>{{ patent.type }}</span>
+              {% if patent.author %}<span>{{ patent.author }}</span>{% endif %}
             </div>
             {% if patent.description %}
             <div class="block-content">
@@ -180,36 +137,39 @@ layout: default
       </section>
 
       <section id="honors">
-        <div class="section-title">
-          Honors
+        <h1 class="section-title">Honors</h1>
+        {% assign honor_years = site.data.resume.honors | group_by: "year" %}
+        {% for year in honor_years %}
+        <div class="year-group">
+          <strong>{{ year.name }}</strong>
+          <ul>
+            {% for honor in year.items %}
+            <li><strong>{{ honor.title }}</strong>{% if honor.competition %}, {{ honor.competition }}{% endif %}, {{ honor.org }}</li>
+            {% endfor %}
+          </ul>
         </div>
-        <div class="section-content">
-          {% for honor in site.data.resume.honors %}
-          <div class="block-item">
-            <div class="block-subtitle">
-              {{ forloop.index }}. <strong>{{ honor.title }}</strong>{% if honor.competition %}, {{ honor.competition }}{% endif %}, {{ honor.year }}, {{ honor.org }}
-            </div>
-          </div>
-          {% endfor %}
-        </div>
+        {% endfor %}
       </section>
 
       <section id="attendance">
-        <div class="section-title">
-          Attendances
-        </div>
-        <div class="section-content">
-          {% for attendance in site.data.resume.attendances %}
-        <div class="block">
-          <div class="block-title">
-            {{ attendance.title }}
-          </div>
-          <div class="block-subtitle">
-            {{ attendance.datetime }} | {{ attendance.location }}
-          </div>
+        <h1 class="section-title">Attendances</h1>
+        {% assign attendance_years = site.data.resume.attendances | group_by_exp: "event", "event.datetime | split: ', ' | last" %}
+        {% for year in attendance_years %}
+        <div class="year-group">
+          <strong>{{ year.name }}</strong>
+          <ul>
+            {% for event in year.items %}
+            <li>
+              <strong>{{ event.title }}</strong>
+              <div class="entry-details">
+                <span>{{ event.datetime | split: ', ' | first | replace: ' - ', '–' }}</span>
+                <span>{{ event.location }}</span>
+              </div>
+            </li>
+            {% endfor %}
+          </ul>
         </div>
         {% endfor %}
-        </div>
       </section>
 
       <!-- <section id="projects">
@@ -250,4 +210,4 @@ layout: default
           {% endfor %}
         </div>
       </section> -->
-    </div>
+    </main>

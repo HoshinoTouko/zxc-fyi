@@ -34,8 +34,89 @@ section {
   }
 }
 
-// scss-lint:disable EmptyRule
-.section-content {
+#top {
+  color: $black;
+  overflow-wrap: anywhere;
+
+  section {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .section-title,
+  h2 {
+    font-weight: 700;
+    line-height: 1.35;
+    color: $accent-color;
+    scroll-margin-top: 7rem;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    text-transform: none;
+    letter-spacing: normal;
+    margin: 0 0 1.25rem;
+    padding-bottom: .35rem;
+    border-bottom: 1px solid $navbar-border;
+
+    &::after {
+      content: none;
+    }
+  }
+
+  h2 {
+    font-size: 1.125rem;
+    margin: 0 0 .75rem;
+    border-left: 3px solid $accent-color;
+    padding-left: .65rem;
+
+    &:not(:first-child) {
+      margin-top: 2rem;
+    }
+  }
+
+  .block {
+    padding: 0;
+    margin: 0 0 1.25rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  .block-title {
+    font-size: inherit;
+    font-weight: 700;
+    color: $black;
+    margin-bottom: .2rem;
+  }
+
+  .publication-list .block {
+    padding-left: .5rem;
+  }
+
+  .block-content,
+  .authors {
+    font-size: inherit;
+    line-height: inherit;
+    color: $dark-text;
+    text-align: left;
+  }
+
+  .block-content {
+    margin-top: .2rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  ul li + li {
+    margin-top: .5rem;
+  }
 }
 
 .section-flex {
@@ -74,87 +155,74 @@ section {
   font-style: italic;
 }
 
-// Honors section specific styling
-.honors .block-subtitle {
-  color: $black;
-}
-
-// Attendance section specific styling
-.attendance .block {
-  margin-bottom: .5rem;
-}
-
-// Publication section specific styling
-.publication .block {
-  margin-bottom: 1rem;
-  padding-bottom: .2rem;
-}
-
-.publication .block-tag-container {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  margin-bottom: .2rem;
+.year-group {
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 1fr);
   gap: 1rem;
+
+  > strong {
+    color: $accent-color;
+  }
+
+  & + .year-group {
+    margin-top: 1rem;
+    border-top: 1px solid $light-gray;
+    padding-top: 1rem;
+  }
 }
 
-.publication .block-title {
-  margin-bottom: .2rem;
-  font-size: .95rem;
-}
-
-.publication .block-subtitle {
-  margin-bottom: .5rem;
-  font-size: .95rem;
-}
-
-.publication .block-content {
-  font-size: .95rem;
-}
-
-.attendance .block-tag {
-  display: none;
-}
-
-.block-tag-container {
+.entry-details {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  margin-bottom: .3rem;
-  gap: .5rem;
+  align-items: baseline;
+  gap: .75rem;
+  color: $dark-text;
+
+  span:first-child {
+    white-space: nowrap;
+    color: $accent-color;
+  }
+
+  span + span {
+    border-left: 1px solid $navbar-border;
+    padding-left: .75rem;
+  }
+
+  @media screen and (max-width: 36rem) {
+    display: block;
+
+    span + span {
+      display: block;
+      padding: 0;
+      border: 0;
+    }
+  }
 }
 
-.block-tag {
-  display: inline-block;
-  width: fit-content;
-  padding: .2rem .6rem;
-  font-size: .75rem;
-  font-weight: 600;
-  letter-spacing: .5px;
-  border-radius: 4px;
-  background-color: $white;
-  color: $accent-color;
-  border: 1px solid $accent-color;
-  min-width: 80px;
-  text-align: center;
-  margin-right: .5rem;
-  margin-bottom: 0;
+.service-years {
+  white-space: nowrap;
 }
 
-// All tag types use the same styling as .block-tag
-.conference-tag,
-.scholarship-tag,
-.award-tag,
-.patent-tag {
-  // Inherit all styles from .block-tag
-}
+.publication-list {
+  margin: 0;
+  padding-left: 2rem;
 
-.block-conference {
-  font-size: .95rem;
-  font-weight: 500;
-  font-style: italic;
-  color: $medium-gray;
-  flex: 1;
+  li::marker {
+    color: $secondary-color;
+    font-weight: normal;
+  }
+
+  .authors u {
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: .15em;
+  }
+
+  .block-conference {
+    margin-top: .2rem;
+    color: $accent-color;
+    font-weight: 700;
+    font-style: italic;
+  }
 }
 
 .block-content {
@@ -198,16 +266,5 @@ section {
 
   .block-content {
     text-align: left;
-  }
-
-  .block-tag-container {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: .5rem;
-  }
-
-  .block-tag {
-    min-width: 70px;
-    font-size: .7rem;
   }
 }

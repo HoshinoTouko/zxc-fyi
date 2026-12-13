@@ -1,0 +1,14 @@
+{% for exp in include.entries %}
+<div class="block">
+  <div class="block-title">
+    {{ exp.title }}
+  </div>
+  <div class="entry-details">
+    <span>{{ exp.duration }}</span>
+    <span>{{ exp.company }}</span>
+  </div>
+  <div class="block-content">
+    {{ exp.description }}
+  </div>
+</div>
+{% endfor %}

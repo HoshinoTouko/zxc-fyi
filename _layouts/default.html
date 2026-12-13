@@ -4,7 +4,7 @@ layout: null
 <!DOCTYPE html>
 <html>
   {% include head.html %}
-  <body>
+  <body{% if page.layout == "resume" %} class="resume"{% endif %}>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MRG3DRHT"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>

@@ -1,148 +1,194 @@
-// Fixed navbar
+@font-face {
+  font-family: "EB Garamond";
+  src: url("../fonts/eb-garamond-600.woff") format("woff");
+  font-weight: 600;
+  font-display: swap;
+}
+
+.resume {
+  background: $white;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 55rem);
+  justify-content: center;
+  column-gap: 2.5rem;
+  padding: 3rem 2rem 0;
+  box-sizing: border-box;
+  text-align: left;
+
+  footer {
+    grid-column: 2;
+    color: $medium-gray;
+    font-size: inherit;
+  }
+}
+
 .navbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  padding: .8rem 0;
-  z-index: 1000;
-  transition: all .2s ease;
+  position: sticky;
+  top: 3rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid $navbar-border;
+  max-height: calc(100vh - 4rem);
+  overflow: auto;
+}
 
-  .container {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 1rem;
+.navbar-item {
+  padding: .5rem 1rem .5rem 0;
+  color: $medium-gray;
+
+  &:hover,
+  &[aria-current] {
+    color: $accent-color;
+    text-decoration: none;
   }
 
-  .navbar-brand {
-    font-size: 1rem;
-    font-weight: 700;
+  &[aria-current] {
+    font-weight: bold;
+    box-shadow: inset -3px 0 $accent-color;
+  }
+}
 
-    a {
-      color: $dark-gray;
-      text-decoration: none;
-    }
+#home {
+  .bio a {
+    color: $accent-color;
   }
 
-  .navbar-menu {
-    display: flex;
-    gap: 2rem;
+  header {
+    display: block;
+    border: 0;
+    padding: 0;
+    margin: 0 0 2rem;
+  }
 
-    @media (max-width: $breakpoint) {
-      position: fixed;
-      top: 50px;
-      left: 0;
-      right: 0;
-      background-color: $white;
-      flex-direction: column;
-      padding: 1rem;
-      box-shadow: 0 2px 8px $black-transparent-strong;
-      border-bottom: 1px solid $navbar-border;
-      transform: translateY(-100%);
-      opacity: 0;
-      visibility: hidden;
-      transition: all .2s ease;
+  .name-wrapper {
+    padding: 0;
+    text-align: left;
+  }
+
+  .title {
+    font-family: "EB Garamond", Georgia, serif;
+    font-size: 2.25rem;
+    font-weight: 600;
+    letter-spacing: -.02em;
+    color: $accent-color;
+    line-height: 1.2;
+    margin: 0;
+  }
+
+  .sub-title,
+  .contact,
+  .contact-item {
+    font-size: inherit;
+  }
+
+  .sub-title {
+    color: $medium-gray;
+  }
+
+  .contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem 1.4rem;
+    padding-top: .65rem;
+    border: 0;
+  }
+
+  .contact-item {
+    margin: 0;
+    padding: 0;
+
+    a, i {
+      color: $accent-color;
     }
+
+    i {
+      width: auto;
+      margin-right: .15rem;
+    }
+  }
+}
+
+@keyframes section-enter {
+  from {
+    opacity: .55;
+    transform: translateY(5px);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  #top > section.is-entering {
+    animation: section-enter 180ms ease-out;
   }
 
   .navbar-item {
-    color: $medium-gray;
-    text-decoration: none;
-    font-weight: 500;
-    padding: .4rem .8rem;
-    transition: all .2s ease;
+    transition: color 150ms ease, box-shadow 150ms ease;
+  }
+}
 
-    &:hover {
-      color: $accent-color;
-      background-color: $accent-transparent-medium;
-    }
-
-    @media (max-width: $breakpoint) {
-      padding: .8rem 1rem;
-      border-bottom: 1px solid $light-background;
-
-      &:last-child {
-        border-bottom: 0;
-      }
-    }
+@media screen {
+  #top > section {
+    scroll-margin-top: 100vh;
   }
 
-  .navbar-burger {
+  #top > section.is-inactive {
     display: none;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    padding: .5rem;
-    background-color: transparent;
+  }
+}
+
+@media screen and (max-width: $breakpoint) {
+  .resume {
+    display: block;
+    padding: 0 1.25rem;
+  }
+
+  .navbar {
+    top: 0;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-bottom: 1.5rem;
+    text-align: center;
+    background: $white;
     border: 0;
-    transition: all .2s ease;
-    width: 36px;
-    height: 36px;
+    border-bottom: 1px solid $navbar-border;
+  }
 
-    @media (max-width: $breakpoint) {
-      display: flex;
-    }
+  .navbar-item {
+    padding: .5rem 0;
+    min-height: 44px;
+    box-sizing: border-box;
+    display: grid;
+    align-items: center;
 
-    &:hover {
-      background-color: $accent-transparent-medium;
-    }
-
-    span {
-      width: 20px;
-      height: 2px;
-      background-color: $medium-gray;
-      margin: 2px 0;
-      transition: all .2s ease;
-      transform-origin: center;
+    &[aria-current] {
+      box-shadow: inset 0 -2px $accent-color;
     }
   }
 }
 
-// Navbar brand hover state
-.navbar-brand a:hover {
-  color: $accent-color;
-}
-
-// Navbar item hover state for mobile
-@media (max-width: $breakpoint) {
-  .navbar-item:hover {
-    background-color: $accent-transparent-medium;
+@media screen and (max-width: 24rem) {
+  #home .contact {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
-// Navbar menu active state for mobile
-@media (max-width: $breakpoint) {
-  .navbar-menu.is-active {
-    transform: translateY(0);
-    opacity: 1;
-    visibility: visible;
+@media screen and (max-width: 22rem) {
+  .resume {
+    padding: 0 .5rem;
   }
 }
 
-// Navbar burger active state animations
-.navbar-burger.is-active span {
-  background-color: $accent-color;
-
-  &:nth-child(1) {
-    transform: rotate(45deg) translate(5px, 5px);
+@media print {
+  .resume {
+    display: block;
+    padding: 0;
   }
 
-  &:nth-child(2) {
-    opacity: 0;
+  .navbar {
+    display: none;
   }
-
-  &:nth-child(3) {
-    transform: rotate(-45deg) translate(5px, -5px);
-  }
-}
-
-// Add top margin to main container to account for fixed navbar
-.container:not(.navbar .container) {
-  margin-top: 80px;
 }
 
 header {

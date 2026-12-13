@@ -1,0 +1,38 @@
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 17mm 17mm;
+
+    @bottom-left { font: 9pt Georgia, serif; color: #52647a; content: 'Zixuan Chen  /  zxc.fyi'; }
+    @bottom-right { font: 9pt Georgia, serif; color: #52647a; content: counter(page) ' / ' counter(pages); }
+
+  }
+
+  html { font-size: 10pt; line-height: 1.32; }
+  footer, .bio-section, #home .contact i { display: none; }
+  #home { line-height: 1.4; }
+  #home header {
+    margin-bottom: 1rem;
+    padding-bottom: .7rem;
+    border-bottom: 1.5pt solid $accent-color;
+  }
+  #home .contact { padding-top: .3rem; }
+  #home .title { font-size: 23pt; color: $accent-color; }
+  #top {
+    h1, h2 { break-after: avoid; }
+    .section-title { margin: 1.1rem 0 .65rem; font-size: 15pt; }
+    h2 { margin-bottom: .45rem; font-size: 12pt; }
+    h2:not(:first-child) { margin-top: 1rem; }
+    p { margin: .5rem 0; }
+    .block, li, .year-group { break-inside: avoid; }
+    .block { margin-bottom: .65rem; }
+    .block-title, .block-content, .block-conference { margin: 0; }
+    .authors, .entry-details { font-size: 9.5pt; }
+    ul li + li { margin-top: .22rem; }
+    .year-group + .year-group { padding-top: .5rem; margin-top: .5rem; }
+    #home .block { margin-bottom: .95rem; }
+    #home h2 { margin-top: 1.4rem; }
+    #publication { break-before: page; }
+    #attendance .entry-details { display: inline-flex; margin-left: .75rem; }
+  }
+}

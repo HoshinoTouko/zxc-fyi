@@ -13,7 +13,7 @@ $background-color: #fafbfc;
 // Modern color scheme with blue theme
 $main-color:       #2c3e50;
 $secondary-color:  #6c757d;
-$accent-color:     #0E419C;
+$accent-color:     #223A5E;
 $light-gray:       #ecf0f1;
 $border-color:     #e9ecef;
 
@@ -42,3 +42,4 @@ $white-transparent: rgba(255, 255, 255, .95);
 @import "header";
 @import "body";
 @import "footer";
+@import "print";

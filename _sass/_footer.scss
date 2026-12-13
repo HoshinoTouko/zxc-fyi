@@ -5,7 +5,50 @@ footer {
   line-height: 2rem;
   margin-top: 2rem;
   margin-bottom: 2rem;
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  text-align: left;
   border-top: 1px solid $light-gray;
   padding-top: 1rem;
+
+  .visitor-map {
+    width: 204px;
+    height: 120px;
+    order: 1;
+    flex-shrink: 0;
+    zoom: .75;
+    overflow: hidden;
+
+    .mapmyvisitors-visitors {
+      font-size: 16px !important;
+      line-height: 20px !important;
+    }
+
+    // The 204px background image includes zoom controls in its lower left corner.
+    .mapmyvisitors-map {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 23px 100%, 23px 56px, 0 56px);
+    }
+
+    .jvectormap-container {
+      pointer-events: none;
+    }
+  }
+
+  .credits > span {
+    display: inline-block;
+  }
+}
+
+@media screen and (max-width: 36rem) {
+  .resume footer {
+    font-size: .9rem;
+    line-height: 1.6;
+
+    .visitor-map {
+      zoom: .6;
+      .mapmyvisitors-visitors { font-size: 18px !important; }
+    }
+  }
 }

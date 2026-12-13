@@ -1,6 +1,13 @@
 title: Zixuan Chen - Résumé
 name: Zixuan Chen
 jobtitle: Researcher at Cloud Computing Research Institute, China Telecom
+bio: >-
+  I am a researcher at the Cloud Computing Research Institute, China Telecom, working with <a href="https://cis.temple.edu/~wu/">Prof. Jie Wu</a>.
+  I received my Ph.D. from Fudan University in 2025 under the supervision of <a href="https://yangxu.info/">Prof. Yang Xu</a>, with additional guidance from <a href="https://senliu.me/">Prof. Sen Liu</a>. I earned my B.S. with honors from Wuhan University in 2020.
+  My research interests include AI infrastructure, computer networks, distributed systems, and computing and energy co-optimization.
+  I have published over 20 papers in leading conferences and journals, including SIGCOMM, NSDI, INFOCOM, ToN, ICNP, EuroSys, SIGMETRICS, and IWQoS. My work received Best Paper nominations at ICPP 2023 and IWQoS 2024.
+recruitment: >-
+  <strong>I am currently looking for highly motivated research interns and Doctor of Engineering students.</strong> Please feel free to contact me by email with your CV if you are interested in working with me.
 contact:
   - icon: fa-envelope
     text: i[at]zxc.fyi
@@ -16,18 +23,18 @@ contact:
     text: Scholar
     link: https://scholar.google.com/citations?user=W9chZ6sAAAAJ&hl=zh-CN
 education:
-  - university: Ph. D. from Fudan University
+  - university: Ph.D., Fudan University
     duration: 2020 - 2025
     location: Shanghai, China
-    major: Major in computer network, including distributed deep learning (DDL or DML), datacenter network (DCN), and content delivery network (CDN). (Prof. Yang Xu)
-  - university: B. S. with Honors from Wuhan University
+    major: Major in computer network. Advised by Prof. Yang Xu, with additional guidance from Prof. Sen Liu.
+  - university: B.S. with Honors, Wuhan University
     duration: 2016 - 2020
     location: Wuhan, China
-    major: Major in computer science (CS).
+    major: Major in computer science.
   - university: Affiliated High School of Fujian Normal University
     duration: 2013 - 2016
     location: Fuzhou, China
-    major: Major in science.
+    major: Science track.
 
 # skills:
 #   - title: Skill Group 1
@@ -41,29 +48,41 @@ experience:
   - title: Researcher
     duration: 2025 - Present
     company: Cloud Computing Research Institute, China Telecom
-    description: Research on AI infra in cloud computing.
-  - title: Teaching Assistant for Computer Architecture
+    description: Research on AI infrastructure for cloud computing.
+
+internships:
+  - title: Teaching Assistant, Computer Architecture
     duration: 2020 - 2022
-    company: Software School of Fudan University (Prof. Yi Li)
-    description: Computer architecture course-related QAs, design, and correction of homework and exams, Chisel-based RISC-V CPU evaluation platform design and deployment (Chisel, Docker).
+    company: Software School, Fudan University
+    description: Assisted Prof. Yi Li with the course. Answered course questions, designed and graded assignments and exams, and built and deployed a RISC-V CPU evaluation platform using Chisel and Docker.
   - title: Research Assistant
     duration: 2019 - 2020
-    company: Future Network Innovation Lab, Fudan University (Prof. Yang Xu)
-    description: Study of the content delivery network (CDN) and its load-balance algorithms.
-  - title: Full Stack Intern
+    company: Fudan University
+    description: Conducted research on computer networks and content delivery networks (CDNs) with Prof. Yang Xu.
+  - title: Full-Stack Intern
     duration: 2018 - 2020
     company: Ninechapter Inc.
-    description: Ninechapter front-end development (React, Django), LintCode front-end development (React, Django), and LintCode online code judgment platform development (C++, Docker).
+    description: Developed the Ninechapter and LintCode web interfaces with React and Django and worked on the LintCode online judge using C++ and Docker.
   - title: Student Research Intern
     duration: 2018 - 2019
-    company: Student in Key Laboratory of Aerospace Information Security and Trusted Computing, Wuhan University (Prof. Ming Tang)
-    description: A joint study of hardware-side channel attacks and machine learning methods.
+    company: Key Laboratory of Aerospace Information Security and Trusted Computing, Wuhan University
+    description: Studied hardware side-channel attacks and machine learning methods with Prof. Ming Tang.
   - title: Student Research Intern
     duration: 2017 - 2018
-    company: Sensing Intelligence, Geoscience and Machine Learning Lab, Wuhan University (Prof. Bo Du)
-    description: Study related to machine learning, recommendation algorithms, and recommendation systems.
+    company: Sensing Intelligence, Geoscience and Machine Learning Lab, Wuhan University
+    description: Studied machine learning and recommender systems with Prof. Bo Du.
 
 publications:
+  - title: "Co-Optimizing Compute and Network for Fast KV Cache Migration Across LLM Agents"
+    author: <u>Zixuan Chen</u>, Haiping Wang, Yuxin Qi, Zirui Wan, Hao Wang, and Hao Mei
+    conference: INFOCOM
+    award: IEEE INFOCOM 2027
+
+  - title: "Topology Projection at Scale: A Reconfigurable Testbed with Link-level Virtualization for Cost-effective Large-scale Network Evaluation"
+    author: <u>Zixuan Chen</u>, Zijian Li, Sen Liu, Jie Wu, and Yang Xu
+    conference: ToN
+    award: IEEE Transactions on Networking 2027
+
   - title: "Scale-up PIFO: Interleaving Multiple Priority Queues for High Speed Programmable Scheduling"
     author: Hao Mei, Shili Chen, Xu Chen, <u>Zixuan Chen</u>, Ruyi Yao, Zhiyu Zhang, Hao Wang, Deli Huang, Weiyi Chen, Yibo Fan, and Yang Xu
     conference: SIGCOMM
@@ -82,73 +101,88 @@ publications:
   - title: "AIRP: Accelerating Multi-tenant Distributed Learning with In-network Resource Pooling"
     author: Huifeng Xing, Hao Wang, Yang Chen, Yinfan Hu, <u>Zixuan Chen</u>, Xuandong Liu, Zijian Li, Wanxin Shi, Sen Liu, and Yang Xu
     conference: ToN
-    award: IEEE/ACM Transactions on Networking (2026)
+    award: IEEE Transactions on Networking 2026
+
+  - title: "Adaptive Flowlet Load Balancing via Deployment-Friendly Fading Timeout Mechanism"
+    author: Zerui Tian, Sen Liu, Jialun Liu, Yongbo Gao, <u>Zixuan Chen</u>, Jiarui Ye, Haiyang Xu, Furong Liang, Wei Yan, Quanwei Sun, Zehua Guo, and Yang Xu
+    conference: ToN
+    award: IEEE Transactions on Networking 2026
+
+  - title: "Chain-Based Service Function Chain Placement: Optimizing Latency in Multi-Topology Networks"
+    author: Shuo Quan, <u>Zixuan Chen</u>, and Jie Wu
+    conference: IWQoS
+    award: IEEE/ACM IWQoS 2026
+
+  - title: "Escape from Callback Hell! A New Programming Paradigm for Network Simulation"
+    author: Yuanyi Zhu, Zijian Li, Xin Ai, <u>Zixuan Chen</u>, Sen Liu, and Yang Xu
+    conference: arXiv
+    award: arXiv:2605.16897 (2026)
 
   - title: "CClinguist: An Expert-Free Framework for Future-Compatible Congestion Control Algorithm Identification"
     author: Jiahui Li, Han Qi, Ruyi Yao, Jialin Wei, Ruoshi Sun, <u>Zixuan Chen</u>, Sen Liu, and Yang Xu
     conference: SIGCOMM
-    award: ACM SIGCOMM 2025 | CCF-A
+    award: ACM SIGCOMM 2025
 
   - title: "NetJIT: Bridging the Gap from Traffic Prediction to Preknowledge for Distributed Machine Learning"
     author: Xin Ai, Zijian Li, Yuanyi Zhu, <u>Zixuan Chen</u>, Sen Liu, and Yang Xu
     conference: SIGMETRICS
-    award: ACM SIGMETRICS 2025 | CCF-B, acceptance rate 17.5% (67/382)
+    award: ACM SIGMETRICS 2025
     description: 
   
   - title: "Enhancing In-network Aggregation with Adaptive Gradient Quantization for Multi-tenant Learning"
     author: Huifeng Xing, Yinfan Hu, Hao Wang, Yang Chen, <u>Zixuan Chen</u>, Sen Liu, and Yang Xu
     conference: ICDCS
-    award: IEEE ICDCS 2025 | CCF-B
+    award: IEEE ICDCS 2025
     description: 
 
   - title: "Rina: Enhancing ring-AllReduce with in-network aggregation in distributed model training"
     author: <u>Zixuan Chen</u>, Xuandong Liu, Minglin Li, Yinfan Hu, Hao Mei, Huifeng Xing, Hao Wang, Wanxin Shi, Sen Liu, and Yang Xu
     conference: ICNP
-    award: IEEE ICNP 2024 | CCF-B, acceptance rate 24.3% (50/205)
+    award: IEEE ICNP 2024
 
   - title: "vPIFO: Virtualized Packet Scheduler for Programmable Hierarchical Scheduling in High-Speed Networks"
     author: Zhiyu Zhang, Shili Chen, Ruyi Yao, Ruoshi Sun, Hao Mei, Hao Wang, <u>Zixuan Chen</u>, Gaojian Fang, Yibo Fan, Wanxin Shi, Sen Liu, and Yang Xu
     conference: SIGCOMM
-    award: ACM SIGCOMM 2024 | CCF-A, acceptance rate 16.9% (62/366)
+    award: ACM SIGCOMM 2024
     description: A hardware virtualization solution for programmable hierarchical packet scheduling in MTDCs.
   
   - title: "UniFL: Enabling Loss-tolerant Transmission in Federated Learning"
     author: <u>Zixuan Chen</u>, Yifan Ruan, Sen Liu, and Yang Xu
     conference: APNet
-    award: APNet 2024 | CCF-C, acceptance rate 27.3% (24/88)
+    award: APNet 2024
     description: A loss-tolerant transmission protocol designed for Federated Learning.
   
   - title: "Halflife: An Adaptive Flowlet-based Load Balancer with Fading Timeout in DCNs"
     author: Sen Liu, Yongbo Gao, <u>Zixuan Chen</u>, Jiarui Ye, Haiyang Xu, Furong. Liang, Wei Yan, Zerui Tian, Quanwei Sun, Zehua Guo, Yang Xu
     conference: EuroSys
-    award: ACM EuroSys 2024 | CCF-A, acceptance rate 16% (39/244)
+    award: ACM EuroSys 2024
     description: A novel flowlet-based load balancer that leverages fading FTV to reroute traffic promptly under different workloads without any prior knowledge. 
   
   - title: "MUSE: A Runtime Incrementally Reconfigurable Network Adapting to HPC Real-Time Traffic"
     author: Zijian Li, <u>Zixuan Chen</u>, Yiying Tang, Xin Ai, Yuanyi Zhu, Zhigao Zhao, Jiang Shao, Guowei Liu, Sen Liu, Bin Liu, and Yang Xu
     conference: IPDPS
-    award: IEEE IPDPS 2024 | CCF-B, acceptance rate -% (-/-)
+    award: IEEE IPDPS 2024
     description: A Dragonfly-based runtime incrementally reconfigurable network topology with optical circuit switch (OCS).
   
   - title: "TCAMVisor: High-throughput TCAM Virtualization for Multi-tenant Software Defined Networking"
     author: Ruoshi Sun, Hao Mei, Ruyi Yao, Hao Wang, Yiren Zhou, <u>Zixuan Chen</u>, Sen Liu, and Yang Xu
     conference: IWQoS
-    award: IEEE/ACM IWQoS 2024 | CCF-B, Best Paper candidate, acceptance rate -% (-/-)
+    award: IEEE/ACM IWQoS 2024 | Best Paper candidate
   
   - title: "R-PFC: Enhancing RDMA Network With Restricted And Fine-grained PFC"
     author: Xinyi Li, Minglin Li, Xin Ai, Yongbo Gao, Jiang Shao, <u>Zixuan Chen</u>, Sen Liu, and Yang Xu
     conference: IWQoS
-    award: IEEE/ACM IWQoS 2024 | CCF-B, acceptance rate -% (-/-)
+    award: IEEE/ACM IWQoS 2024
   
   - title: "Hierarchical Sketch: An Efficient, Scalable and Latency-aware Content Caching Design for Content Delivery Networks"
     author: Huifeng Xing, Yuyan Ding, Huiru Huang, <u>Zixuan Chen</u>, Sen Liu, Zehua Guo, Muath Al-Hasan, Mohamed Adel Serhani, and Yang Xu
     conference: IWQoS
-    award: IEEE/ACM IWQoS 2024 | CCF-B, acceptance rate -% (-/-)
+    award: IEEE/ACM IWQoS 2024
   
   - title: "SDT: A Low-cost and Topology-reconfigurable Testbed for Network Research"
     author: <u>Zixuan Chen</u>, Zhigao Zhao, Zijian Li, Jiang Shao, Sen Liu, and Yang Xu
     conference: CLUSTER
-    award: IEEE CLUSTER 2023 | CCF-B, acceptance rate 24.6% (32/130)
+    award: IEEE CLUSTER 2023
     description: Software Defined Topology Testbed (SDT) offers a scalable, cost-effective, and time-efficient solution for conducting diverse network research experiments.
   
   - title: "Augmenting Distributed AI Training with Loss-tolerant Transmission"
@@ -159,72 +193,103 @@ publications:
   - title: "OSP: Boosting Distributed Model Training with 2-stage Synchronization"
     author: <u>Zixuan Chen</u>, Lei Shi, Xuandong Liu, Jiahui Li, Sen Liu, and Yang Xu
     conference: ICPP
-    award: ACM ICPP 2023 | CCF-B, Best Paper candidate
+    award: ACM ICPP 2023 | Best Paper candidate
     description: A synchronization approach that enhances the throughput of PS-based DDL training by overlapping the communication with the computation by a 2-stage synchronization strategy.
   
   - title: Boosting Distributed Machine Learning Training Through Loss-tolerant Transmission Protocol
     author: <u>Zixuan Chen</u>, Lei Shi, Xuandong Liu, Xin Ai, Sen Liu, and Yang Xu
     conference: IWQoS
-    award: IEEE/ACM IWQoS 2023 | CCF-B, acceptance rate 23.5% (62/264)
+    award: IEEE/ACM IWQoS 2023
     description: A customized transmission protocol that improves distributed machine learning throughput by properly exploiting link packet loss.
   
   - title: "Rusen: Rule Semantics Enabler toward Fast TCAM Update for Commodity SDN Switches"
     author: Hao Mei, Ruoshi Sun, Ruyi Yao, Chuhao Chen, Cong Luo, <u>Zixuan Chen</u>, Jiahui Li, Sen Liu, and Yang Xu
     conference: IWQoS
-    award: IEEE/ACM IWQoS 2023 | CCF-B, acceptance rate 23.5% (62/264)
+    award: IEEE/ACM IWQoS 2023
     description: A rule semantics enabler enables multiple TCAM update algorithms in commodity SDN switches, which works as a transparent middle layer without modification to network devices.
 
 services:
-  - title: "IWQoS 2026 TPC Member and Web Chair"
-    duration: 2026
-  - title: "NAS 2026 TPC Member"
-    duration: 2026
-  - title: "ICA3PP 2025 TPC Member"
-    duration: 2025
-  - title: "APNet 2025 Shadow Organization Committee"
-    duration: 2025
+  - title: Organization Committee
+    entries:
+      - name: IEEE/ACM IWQoS
+        role: Web Chair
+        years: "2027, 2026"
+      - name: ACM APNet
+        role: Shadow Organization Committee
+        years: "2025"
+  - title: Technical Program Committee
+    entries:
+      - name: IEEE/ACM IWQoS
+        years: "2027, 2026"
+      - name: IEEE ISPA
+        years: "2026"
+      - name: IEEE NAS
+        years: "2026"
+      - name: ICA3PP
+        years: "2025"
+  - title: Journal Reviewer
+    entries:
+      - name: IEEE ToN
+      - name: Elsevier JNCA
+      - name: IEEE ISJ
+  - title: Professional Memberships
+    entries:
+      - name: CCF Technical Committee on Internet
+        role: Executive Member
+      - name: CCF Technical Committee on High Performance Computing
+        role: Member
 
 patents:
   - title: A Receiver-side Multi-origin Scheduling Strategy for PCDN-based Video Streaming and Content Delivery
     type: Patent of Invention, China, 2023
     status: In-review
-    author: (with ByteDance)
     description:
   - title: A Proactive Redundancy Request Policy for PCDN-based Video Streaming and Content Delivery
     type: Patent of Invention, China, 2023
     status: In-review
-    author: (with ByteDance)
     description:
   - title: Distributed Aggregate Communication Method, Apparatus, Device, and Storage Medium
     type: Patent of Invention, China, 2023
     status: Granted
-    author: Second Author (with Peng Cheng Laboratory)
+    author: 2nd author
     description:
   - title: A Method for Projecting Large-scale Topologies Using One SDN Switch
     type: Patent of Invention, China, 2022
     status: In-review
-    author: First author
+    author: 1st author
     description:
   - title: The Best Beautiful Path
     type: Patent of Invention, China, 2017
     status: Granted
-    author: Third author
+    author: 3rd author
     description: 
 
 attendances:
+  - title: IEEE INFOCOM 2027
+    conference: INFOCOM
+    datetime: May 24 - 27, 2027
+    location: Honolulu, Hawaii, USA
+  - title: CCF SHCC 2026
+    conference: SHCC
+    datetime: Dec. 4 - 5, 2026
+    location: ShanghaiTech University, Shanghai, China
+  - title: CCF HPC China 2026
+    conference: HPC China
+    datetime: Oct. 17 - 20, 2026
+    location: Shenzhen, China
   - title: IEEE/ACM IWQoS 2026
     conference: IWQoS
     datetime: Jun. 29 - Jul. 2, 2026
     location: Istanbul, Türkiye
 
-  - title: China Net 2025
-    conference: ChinaNet
-    datetime: Sep. 12 - 14, 2025
-    location: Shenyang, China
   - title: CNCC 2025
     conference: CNCC
     datetime: Oct. 23 - 25, 2025
     location: Harbin, China
+  - title: CCF China Net 2025
+    conference: ChinaNet
+    datetime: Sep. 12 - 14, 2025
+    location: Shenyang, China
   - title: APNet 2025
     conference: APNet
     datetime: Aug. 6 - 8, 2025
