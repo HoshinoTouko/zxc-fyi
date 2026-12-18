@@ -11,6 +11,8 @@ recruitment: >-
 contact:
   - icon: fa-envelope
     text: i[at]zxc.fyi
+  - icon: fa-envelope
+    text: zxchen[at]dotmail.com
   # - icon: fa-phone-square
   #   text: your-phone-num
   - icon: fa-globe
@@ -230,6 +232,7 @@ services:
   - title: Journal Reviewer
     entries:
       - name: IEEE ToN
+      - name: Elsevier Computer Networks
       - name: Elsevier JNCA
       - name: IEEE ISJ
   - title: Professional Memberships
